@@ -3,8 +3,9 @@
 -- Script tạo cơ sở dữ liệu — BẢN POSTGRESQL
 -- -----------------------------------------------------------------------------
 -- Nguồn: ERD-Co-Trang-29-09-26.drawio (17 bảng) + Mo-ta-chuc-nang-he-thong-co_Trang.docx
--- Cách dùng: mở pgAdmin -> chọn database DAS -> Query Tool -> dán toàn bộ file
---            này rồi bấm Execute (F5).
+-- Cách dùng: chỉ chạy trên database mới hoặc database demo đã sao lưu.
+--            Script này xóa toàn bộ bảng hiện có bằng DROP TABLE ... CASCADE.
+--            Với database đang sử dụng, dùng migrations khi khởi động ứng dụng.
 -- Cơ sở dữ liệu: DAS | Người dùng: postgres
 -- =============================================================================
 
@@ -18,7 +19,7 @@ CREATE OR REPLACE FUNCTION unaccent_vn(txt text) RETURNS text AS $$
 $$ LANGUAGE SQL IMMUTABLE;
 
 -- =============================================================================
--- XÓA CÁC BẢNG CŨ (chạy lại script an toàn)
+-- XÓA CÁC BẢNG CŨ (THAO TÁC PHÁ HỦY: xóa toàn bộ dữ liệu trong các bảng)
 -- =============================================================================
 DROP TABLE IF EXISTS CHITIETTRALOI CASCADE;
 DROP TABLE IF EXISTS PHIEUTRALOI CASCADE;

@@ -11,6 +11,11 @@ const path = require('node:path');
 const GOC = path.resolve(__dirname, '..');
 const THU_MUC = path.join(GOC, 'public', 'js');
 
+/** Bỏ query/hash dùng để version cache trước khi phân giải module trên đĩa. */
+function duongDanModuleTrenDia(nguon) {
+  return nguon.split(/[?#]/, 1)[0];
+}
+
 function lietKeJs(thuMuc) {
   const ketQua = [];
   for (const muc of fs.readdirSync(thuMuc, { withFileTypes: true })) {
@@ -77,7 +82,8 @@ for (const tep of cacTep) {
   const noiDung = fs.readFileSync(tep, 'utf8');
   for (const { ten, nguon } of layImport(noiDung)) {
     if (!nguon.startsWith('.')) continue; // thư viện ngoài
-    const dich = path.resolve(path.dirname(tep), nguon);
+    const nguonTrenDia = duongDanModuleTrenDia(nguon);
+    const dich = path.resolve(path.dirname(tep), nguonTrenDia);
     if (!fs.existsSync(dich)) {
       soLoi += 1;
       console.log(`THIEU-TEP  ${path.relative(GOC, tep)} -> ${nguon}`);

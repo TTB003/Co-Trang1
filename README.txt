@@ -37,7 +37,13 @@ Tao database, bang va du lieu mau:
     npm run seed
 
 Lenh init-db tu dong tao database PostgreSQL neu tai khoan co quyen tao
-database.
+database. Neu database chua co bang, lenh se tao schema. Neu database da co
+bang, lenh se dung lai de bao ve du lieu. Chi khi muon xoa va tao lai database
+demo, chay `npm run init-db -- --reset` va nhap chinh xac ten database de xac nhan.
+
+CANH BAO: database/schema-pg.sql co cac lenh DROP TABLE CASCADE. Khong chay
+tep nay truc tiep tren database co du lieu can giu; voi database dang dung,
+hay de ung dung tu chay migrations khi khoi dong.
 
 CANH BAO: npm run seed XOA va tao lai cac bang/dong du lieu trong database
 da cau hinh truoc khi nap du lieu demo. Chi chay tren database demo hoac
@@ -133,7 +139,8 @@ gui cookie Secure qua ket noi HTTP.
     npm run kiem-tra   Chay script kiem tra API co san
 
 README nay khong tu dong chay lenh kiem tra. Hay dam bao cau hinh dung
-database truoc khi chay init-db hoac seed.
+database truoc khi chay init-db hoac seed. Lenh `npm run kiem-tra` chi chay
+kiem tra API; khong chay lenh init-db neu khong muon tao/reset co so du lieu.
 
 10. NHAP/XUAT EXCEL VA IN PDF
 -----------------------------
